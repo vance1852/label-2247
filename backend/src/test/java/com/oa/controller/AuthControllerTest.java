@@ -39,7 +39,6 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        // 确保测试用户存在
         User existingUser = userMapper.selectOne(
             new com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper<User>()
                 .eq(User::getUsername, "admin")
@@ -48,7 +47,7 @@ class AuthControllerTest {
         if (existingUser == null) {
             User user = new User();
             user.setUsername("admin");
-            user.setPassword("123456");
+            user.setPassword("bf23adcb91fc4d8022fe1c9a6b55f0a2");
             user.setRealName("管理员");
             user.setDepartment("信息技术部");
             user.setRole("admin");

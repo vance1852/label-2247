@@ -161,3 +161,17 @@ CREATE TABLE IF NOT EXISTS sys_log (
     duration BIGINT,
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- 办事指南办理实例表
+CREATE TABLE IF NOT EXISTS gov_guide_process_instance (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    guide_id BIGINT NOT NULL,
+    guide_title VARCHAR(200),
+    steps TEXT NOT NULL,
+    checked_steps VARCHAR(500) DEFAULT '',
+    status VARCHAR(20) DEFAULT 'processing',
+    deleted INT DEFAULT 0,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

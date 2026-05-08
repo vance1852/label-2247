@@ -1,6 +1,6 @@
--- 初始化管理员账号 (密码: 123456)
+-- 初始化管理员账号 (密码: 123456, MD5+salt加密)
 INSERT INTO sys_user (username, password, real_name, department, role, status) VALUES
-('admin', '123456', '管理员', '信息技术部', 'admin', 1);
+('admin', 'bf23adcb91fc4d8022fe1c9a6b55f0a2', '管理员', '信息技术部', 'admin', 1);
 
 -- 公告测试数据
 INSERT INTO oa_notice (title, content, author, department, is_top, views) VALUES

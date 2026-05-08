@@ -62,6 +62,23 @@
           <template #icon><AuditOutlined /></template>
           <span>在线申报</span>
         </a-menu-item>
+        <a-menu-item key="MyProcess">
+          <template #icon><UnorderedListOutlined /></template>
+          <span>我的办理</span>
+        </a-menu-item>
+      </a-sub-menu>
+
+      <a-sub-menu key="admin">
+        <template #icon><SettingOutlined /></template>
+        <template #title>系统管理</template>
+        <a-menu-item key="UserManage">
+          <template #icon><TeamOutlined /></template>
+          <span>用户管理</span>
+        </a-menu-item>
+        <a-menu-item key="ProcessManage">
+          <template #icon><ReconciliationOutlined /></template>
+          <span>办理管理</span>
+        </a-menu-item>
       </a-sub-menu>
     </a-menu>
   </aside>
@@ -83,7 +100,11 @@ import {
   BankOutlined,
   FileTextOutlined,
   CompassOutlined,
-  AuditOutlined
+  AuditOutlined,
+  UnorderedListOutlined,
+  SettingOutlined,
+  TeamOutlined,
+  ReconciliationOutlined
 } from '@ant-design/icons-vue'
 import { useAppStore } from '@/store'
 
@@ -112,7 +133,10 @@ const routeMap = {
   StudyRecord: '/study/record',
   GovPolicy: '/gov/policy',
   GovGuide: '/gov/guide',
-  GovApply: '/gov/apply'
+  GovApply: '/gov/apply',
+  MyProcess: '/gov/my-process',
+  UserManage: '/admin/user',
+  ProcessManage: '/admin/process'
 }
 
 // 菜单点击处理
@@ -134,8 +158,10 @@ watch(
         appStore.setOpenKeys(['oa'])
       } else if (name.startsWith('Study')) {
         appStore.setOpenKeys(['study'])
-      } else if (name.startsWith('Gov')) {
+      } else if (name.startsWith('Gov') || name === 'MyProcess' || name === 'ProcessDetail') {
         appStore.setOpenKeys(['gov'])
+      } else if (name === 'UserManage' || name === 'ProcessManage') {
+        appStore.setOpenKeys(['admin'])
       }
     }
   },

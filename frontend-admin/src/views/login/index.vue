@@ -49,15 +49,17 @@
         </div>
       </div>
 
-      <!-- 右侧登录表单 -->
+      <!-- 右侧登录/注册表单 -->
       <div class="login-form-wrapper">
         <div class="login-form-container">
           <div class="form-header">
-            <h2>欢迎登录</h2>
-            <p>请输入您的账号信息</p>
+            <h2>{{ isRegister ? '欢迎注册' : '欢迎登录' }}</h2>
+            <p>{{ isRegister ? '请填写您的注册信息' : '请输入您的账号信息' }}</p>
           </div>
 
+          <!-- 登录表单 -->
           <a-form 
+            v-if="!isRegister"
             :model="formState" 
             class="login-form" 
             @finish="handleLogin"
@@ -119,11 +121,121 @@
             </a-form-item>
           </a-form>
 
-          <div class="form-divider">
+          <!-- 注册表单 -->
+          <a-form 
+            v-else
+            :model="registerState" 
+            class="login-form" 
+            @finish="handleRegister"
+            layout="vertical"
+          >
+            <a-form-item 
+              name="username" 
+              :rules="[{ required: true, message: '请输入用户名' }]"
+            >
+              <a-input 
+                v-model:value="registerState.username" 
+                size="large" 
+                placeholder="请输入用户名"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <UserOutlined class="input-icon" />
+                </template>
+              </a-input>
+            </a-form-item>
+
+            <a-form-item 
+              name="password" 
+              :rules="[{ required: true, message: '请输入密码' }]"
+            >
+              <a-input-password 
+                v-model:value="registerState.password" 
+                size="large" 
+                placeholder="请输入密码"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <LockOutlined class="input-icon" />
+                </template>
+              </a-input-password>
+            </a-form-item>
+
+            <a-form-item 
+              name="realName" 
+              :rules="[{ required: true, message: '请输入真实姓名' }]"
+            >
+              <a-input 
+                v-model:value="registerState.realName" 
+                size="large" 
+                placeholder="请输入真实姓名"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <IdcardOutlined class="input-icon" />
+                </template>
+              </a-input>
+            </a-form-item>
+
+            <a-form-item name="email">
+              <a-input 
+                v-model:value="registerState.email" 
+                size="large" 
+                placeholder="请输入邮箱（选填）"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <MailOutlined class="input-icon" />
+                </template>
+              </a-input>
+            </a-form-item>
+
+            <a-form-item name="phone">
+              <a-input 
+                v-model:value="registerState.phone" 
+                size="large" 
+                placeholder="请输入手机号（选填）"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <PhoneOutlined class="input-icon" />
+                </template>
+              </a-input>
+            </a-form-item>
+
+            <a-form-item name="department">
+              <a-input 
+                v-model:value="registerState.department" 
+                size="large" 
+                placeholder="请输入部门（选填）"
+                class="custom-input"
+              >
+                <template #prefix>
+                  <BankOutlined class="input-icon" />
+                </template>
+              </a-input>
+            </a-form-item>
+
+            <a-form-item>
+              <a-button 
+                type="primary" 
+                html-type="submit" 
+                size="large" 
+                block 
+                :loading="loading"
+                class="login-btn"
+              >
+                <span v-if="!loading">注 册</span>
+                <span v-else>注册中...</span>
+              </a-button>
+            </a-form-item>
+          </a-form>
+
+          <div v-if="!isRegister" class="form-divider">
             <span>其他登录方式</span>
           </div>
 
-          <div class="social-login">
+          <div v-if="!isRegister" class="social-login">
             <a-tooltip title="企业微信登录">
               <div class="social-btn wechat" @click="handleSocialLogin('wechat')">
                 <WechatOutlined />
@@ -142,7 +254,8 @@
           </div>
 
           <div class="form-footer">
-            <p>登录即表示同意 <a @click="handleTerms">服务条款</a> 和 <a @click="handlePrivacy">隐私政策</a></p>
+            <p v-if="!isRegister">还没有账号？<a-button type="link" size="small" @click="switchToRegister">立即注册</a-button></p>
+            <p v-else>已有账号？<a-button type="link" size="small" @click="switchToLogin">返回登录</a-button></p>
           </div>
         </div>
       </div>
@@ -167,15 +280,20 @@ import {
   SafetyOutlined,
   WechatOutlined,
   DingdingOutlined,
-  SafetyCertificateOutlined
+  SafetyCertificateOutlined,
+  IdcardOutlined,
+  MailOutlined,
+  PhoneOutlined,
+  BankOutlined
 } from '@ant-design/icons-vue'
 import { useUserStore } from '@/store'
-import { login } from '@/api/auth'
+import { login, register } from '@/api/auth'
 
 const router = useRouter()
 const userStore = useUserStore()
 
 const loading = ref(false)
+const isRegister = ref(false)
 const currentYear = computed(() => new Date().getFullYear())
 
 const formState = reactive({
@@ -184,19 +302,28 @@ const formState = reactive({
   remember: true
 })
 
+const registerState = reactive({
+  username: '',
+  password: '',
+  realName: '',
+  email: '',
+  phone: '',
+  department: ''
+})
+
+const switchToRegister = () => {
+  isRegister.value = true
+}
+
+const switchToLogin = () => {
+  isRegister.value = false
+}
+
 const handleForgot = () => {
   message.warning('该功能暂未实现')
 }
 
 const handleSocialLogin = (type) => {
-  message.warning('该功能暂未实现')
-}
-
-const handleTerms = () => {
-  message.warning('该功能暂未实现')
-}
-
-const handlePrivacy = () => {
   message.warning('该功能暂未实现')
 }
 
@@ -215,7 +342,30 @@ const handleLogin = async () => {
     message.success('登录成功，欢迎回来！')
     router.push('/')
   } catch (error) {
-    // 错误提示已由响应拦截器处理
+  } finally {
+    loading.value = false
+  }
+}
+
+const handleRegister = async () => {
+  loading.value = true
+  
+  try {
+    const data = await register({
+      username: registerState.username,
+      password: registerState.password,
+      realName: registerState.realName,
+      email: registerState.email,
+      phone: registerState.phone,
+      department: registerState.department
+    })
+    
+    userStore.setUserInfo(data.userInfo)
+    localStorage.setItem('token', data.token)
+    
+    message.success('注册成功，欢迎！')
+    router.push('/')
+  } catch (error) {
   } finally {
     loading.value = false
   }
@@ -401,6 +551,8 @@ const handleLogin = async () => {
   border-radius: 24px;
   padding: 48px 40px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  max-height: 85vh;
+  overflow-y: auto;
 
   .form-header {
     text-align: center;

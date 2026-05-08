@@ -23,6 +23,14 @@ public class AuthController {
         return Result.success(result);
     }
 
+    @PostMapping("/register")
+    public Result<Map<String, Object>> register(@Valid @RequestBody RegisterRequest request) {
+        Map<String, Object> result = userService.register(
+                request.getUsername(), request.getPassword(), request.getRealName(),
+                request.getEmail(), request.getPhone(), request.getDepartment());
+        return Result.success(result);
+    }
+
     @GetMapping("/userInfo")
     public Result<Map<String, Object>> getUserInfo(@RequestAttribute("userId") Long userId) {
         Map<String, Object> userInfo = userService.getUserInfo(userId);
@@ -40,5 +48,18 @@ public class AuthController {
         private String username;
         @NotBlank(message = "密码不能为空")
         private String password;
+    }
+
+    @Data
+    public static class RegisterRequest {
+        @NotBlank(message = "用户名不能为空")
+        private String username;
+        @NotBlank(message = "密码不能为空")
+        private String password;
+        @NotBlank(message = "真实姓名不能为空")
+        private String realName;
+        private String email;
+        private String phone;
+        private String department;
     }
 }
