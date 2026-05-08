@@ -149,6 +149,34 @@ CREATE TABLE IF NOT EXISTS gov_application (
     update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 办理实例表
+CREATE TABLE IF NOT EXISTS gov_guide_process (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    guide_id BIGINT NOT NULL,
+    guide_title VARCHAR(200),
+    status VARCHAR(20) DEFAULT 'processing',
+    progress INT DEFAULT 0,
+    total_steps INT DEFAULT 0,
+    completed_steps INT DEFAULT 0,
+    deleted INT DEFAULT 0,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 办理步骤表
+CREATE TABLE IF NOT EXISTS gov_guide_process_step (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    process_id BIGINT NOT NULL,
+    step_number INT NOT NULL,
+    step_content VARCHAR(500) NOT NULL,
+    is_completed INT DEFAULT 0,
+    completed_time TIMESTAMP,
+    deleted INT DEFAULT 0,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- 操作日志表
 CREATE TABLE IF NOT EXISTS sys_log (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,

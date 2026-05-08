@@ -117,6 +117,17 @@
                 <span v-else>登录中...</span>
               </a-button>
             </a-form-item>
+
+            <a-form-item>
+              <a-button 
+                type="default" 
+                size="large" 
+                block 
+                @click="handleRegister"
+              >
+                立即注册
+              </a-button>
+            </a-form-item>
           </a-form>
 
           <div class="form-divider">
@@ -186,6 +197,10 @@ const formState = reactive({
 
 const handleForgot = () => {
   message.warning('该功能暂未实现')
+}
+
+const handleRegister = () => {
+  router.push('/register')
 }
 
 const handleSocialLogin = (type) => {

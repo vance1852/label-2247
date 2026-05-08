@@ -58,9 +58,26 @@
           <template #icon><CompassOutlined /></template>
           <span>办事指南</span>
         </a-menu-item>
+        <a-menu-item key="GovMyProcess">
+          <template #icon><HistoryOutlined /></template>
+          <span>我的办理</span>
+        </a-menu-item>
         <a-menu-item key="GovApply">
           <template #icon><AuditOutlined /></template>
           <span>在线申报</span>
+        </a-menu-item>
+      </a-sub-menu>
+
+      <a-sub-menu key="admin" v-if="isAdmin">
+        <template #icon><SettingOutlined /></template>
+        <template #title>系统管理</template>
+        <a-menu-item key="AdminUser">
+          <template #icon><TeamOutlined /></template>
+          <span>用户管理</span>
+        </a-menu-item>
+        <a-menu-item key="AdminProcess">
+          <template #icon><AuditOutlined /></template>
+          <span>办理管理</span>
         </a-menu-item>
       </a-sub-menu>
     </a-menu>
@@ -83,15 +100,19 @@ import {
   BankOutlined,
   FileTextOutlined,
   CompassOutlined,
-  AuditOutlined
+  AuditOutlined,
+  SettingOutlined,
+  TeamOutlined
 } from '@ant-design/icons-vue'
-import { useAppStore } from '@/store'
+import { useAppStore, useUserStore } from '@/store'
 
 const router = useRouter()
 const route = useRoute()
 const appStore = useAppStore()
+const userStore = useUserStore()
 
 const collapsed = computed(() => appStore.sidebarCollapsed)
+const isAdmin = computed(() => userStore.userInfo?.role === 'admin')
 const selectedKeys = computed({
   get: () => appStore.selectedKeys,
   set: (val) => appStore.setSelectedKeys(val)
@@ -112,7 +133,10 @@ const routeMap = {
   StudyRecord: '/study/record',
   GovPolicy: '/gov/policy',
   GovGuide: '/gov/guide',
-  GovApply: '/gov/apply'
+  GovMyProcess: '/gov/process',
+  GovApply: '/gov/apply',
+  AdminUser: '/admin/user',
+  AdminProcess: '/admin/process'
 }
 
 // 菜单点击处理
@@ -136,6 +160,8 @@ watch(
         appStore.setOpenKeys(['study'])
       } else if (name.startsWith('Gov')) {
         appStore.setOpenKeys(['gov'])
+      } else if (name.startsWith('Admin')) {
+        appStore.setOpenKeys(['admin'])
       }
     }
   },
