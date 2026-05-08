@@ -154,6 +154,34 @@ CREATE TABLE IF NOT EXISTS gov_application (
     update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) COMMENT '在线申报表';
 
+-- 办理实例表
+CREATE TABLE IF NOT EXISTS gov_guide_process (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
+    user_id BIGINT NOT NULL COMMENT '用户ID',
+    guide_id BIGINT NOT NULL COMMENT '指南ID',
+    guide_title VARCHAR(200) COMMENT '指南标题',
+    status VARCHAR(20) DEFAULT 'processing' COMMENT '状态: processing/completed/abandoned',
+    progress INT DEFAULT 0 COMMENT '进度(百分比)',
+    total_steps INT DEFAULT 0 COMMENT '总步骤数',
+    completed_steps INT DEFAULT 0 COMMENT '已完成步骤数',
+    deleted TINYINT DEFAULT 0,
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) COMMENT '办理实例表';
+
+-- 办理步骤表
+CREATE TABLE IF NOT EXISTS gov_guide_process_step (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
+    process_id BIGINT NOT NULL COMMENT '实例ID',
+    step_number INT NOT NULL COMMENT '步骤序号',
+    step_content VARCHAR(500) NOT NULL COMMENT '步骤内容',
+    is_completed TINYINT DEFAULT 0 COMMENT '是否完成: 0否 1是',
+    completed_time DATETIME COMMENT '完成时间',
+    deleted TINYINT DEFAULT 0,
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) COMMENT '办理步骤表';
+
 -- 操作日志表
 CREATE TABLE IF NOT EXISTS sys_log (
     id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT 'ID',
